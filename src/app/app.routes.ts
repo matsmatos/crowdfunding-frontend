@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { authGuard } from './core/guards/auth.guard';
+import { LayoutComponent } from './shared/layout/layout.component';
 
 export const routes: Routes = [
   {
@@ -16,8 +17,14 @@ export const routes: Routes = [
     loadComponent: () => import('./features/auth/register/register.component').then(m => m.RegisterComponent)
   },
   {
-    path: 'campaigns',
+    path: '',
+    component: LayoutComponent,
     canActivate: [authGuard],
-    loadChildren: () => import('./features/campaigns/campaigns.routes').then(m => m.CAMPAIGNS_ROUTES)
+    children: [
+      {
+        path: 'campaigns',
+        loadChildren: () => import('./features/campaigns/campaigns.routes').then(m => m.CAMPAIGNS_ROUTES)
+      }
+    ]
   }
 ];

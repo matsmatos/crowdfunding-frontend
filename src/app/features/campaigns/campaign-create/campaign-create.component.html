@@ -1,0 +1,105 @@
+<div class="max-w-3xl mx-auto">
+  <div class="mb-8">
+    <h2 class="text-4xl font-extrabold text-gray-900">Criar Nova Campanha</h2>
+    <p class="mt-2 text-lg text-gray-600">Preencha os dados da sua campanha</p>
+  </div>
+
+  <mat-card class="!shadow-lg">
+    <mat-card-content class="p-6">
+      <form [formGroup]="campaignForm" (ngSubmit)="onSubmit()" class="space-y-6">
+        @if (error()) {
+          <div class="bg-red-50 border-l-4 border-red-500 text-red-700 px-4 py-3 rounded">
+            <p class="font-medium">{{ error() }}</p>
+          </div>
+        }
+
+        <mat-form-field class="w-full" appearance="fill">
+          <mat-label>Título da Campanha</mat-label>
+          <input matInput formControlName="title" placeholder="Ex: Ajude a construir uma escola">
+          @if (campaignForm.get('title')?.hasError('required')) {
+            <mat-error>Título é obrigatório</mat-error>
+          }
+          @if (campaignForm.get('title')?.hasError('minlength')) {
+            <mat-error>Título deve ter pelo menos 5 caracteres</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field class="w-full" appearance="fill">
+          <mat-label>Descrição</mat-label>
+          <textarea
+            matInput
+            formControlName="description"
+            rows="5"
+            placeholder="Descreva sua campanha em detalhes..."
+          ></textarea>
+          @if (campaignForm.get('description')?.hasError('required')) {
+            <mat-error>Descrição é obrigatória</mat-error>
+          }
+          @if (campaignForm.get('description')?.hasError('minlength')) {
+            <mat-error>Descrição deve ter pelo menos 20 caracteres</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field class="w-full" appearance="fill">
+          <mat-label>Meta de Arrecadação (R$)</mat-label>
+          <input
+            matInput
+            type="number"
+            formControlName="goalAmount"
+            placeholder="1000.00"
+            min="1"
+            step="0.01"
+          >
+          @if (campaignForm.get('goalAmount')?.hasError('required')) {
+            <mat-error>Meta é obrigatória</mat-error>
+          }
+          @if (campaignForm.get('goalAmount')?.hasError('min')) {
+            <mat-error>Meta deve ser maior que zero</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field class="w-full" appearance="fill">
+          <mat-label>Data Limite</mat-label>
+          <input
+            matInput
+            [matDatepicker]="picker"
+            formControlName="deadline"
+            [min]="minDate"
+            placeholder="Selecione uma data"
+          >
+          <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker></mat-datepicker>
+          @if (campaignForm.get('deadline')?.hasError('required')) {
+            <mat-error>Data limite é obrigatória</mat-error>
+          }
+        </mat-form-field>
+
+        <div class="flex gap-4 pt-4">
+          <button
+            mat-raised-button
+            color="primary"
+            type="submit"
+            [disabled]="campaignForm.invalid || loading()"
+            class="flex-1 !py-3 !text-lg !font-semibold"
+          >
+            @if (loading()) {
+              <mat-spinner diameter="20" class="inline-block mr-2"></mat-spinner>
+              <span>Criando...</span>
+            } @else {
+              <span>Criar Campanha</span>
+            }
+          </button>
+
+          <button
+            mat-stroked-button
+            type="button"
+            (click)="router.navigate(['/campaigns'])"
+            class="flex-1 !py-3 !text-lg"
+          >
+            Cancelar
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

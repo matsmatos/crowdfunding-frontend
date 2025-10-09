@@ -1,62 +1,47 @@
-<div class="min-h-screen bg-gray-50">
-  <mat-toolbar class="!bg-gradient-to-r !from-blue-500 !via-indigo-600 !to-purple-700 shadow-lg">
-    <span class="text-xl font-bold text-white">Crowdfunding Platform</span>
-    <span class="flex-1"></span>
-    @if (user()) {
-      <span class="mr-4 text-white">Olá, {{ user()?.name }}</span>
-      <button mat-raised-button (click)="logout()" class="!bg-white !text-indigo-600 !font-semibold">
-        Sair
-      </button>
-    }
-  </mat-toolbar>
+<div class="text-center mb-12">
+  <h2 class="text-4xl font-extrabold text-gray-900">
+    Campanhas Ativas
+  </h2>
+  <p class="mt-4 text-xl text-gray-600">
+    Apoie projetos incríveis e transforme ideias em realidade
+  </p>
 
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-    <div class="text-center mb-12">
-      <h2 class="text-4xl font-extrabold text-gray-900">
-        Campanhas Ativas
-      </h2>
-      <p class="mt-4 text-xl text-gray-600">
-        Apoie projetos incríveis e transforme ideias em realidade
-      </p>
+  <div class="mt-8">
+    <button (click)="createCampaign()" mat-raised-button color="primary" class="!px-8 !py-3 !text-lg">
+      <mat-icon class="mr-2">add</mat-icon>
+      Criar Nova Campanha
+    </button>
+  </div>
+</div>
 
-      <div class="mt-8">
-        <button mat-raised-button color="primary" class="!px-8 !py-3 !text-lg">
-          <mat-icon class="mr-2">add</mat-icon>
-          Criar Nova Campanha
-        </button>
-      </div>
-    </div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+  <mat-card class="hover:shadow-xl transition-shadow">
+    <mat-card-header>
+      <mat-icon mat-card-avatar class="text-4xl !h-12 !w-12">attach_money</mat-icon>
+      <mat-card-title>Apoie Projetos</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <p class="text-gray-600">Contribua com campanhas que você acredita</p>
+    </mat-card-content>
+  </mat-card>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-      <mat-card class="hover:shadow-xl transition-shadow">
-        <mat-card-header>
-          <mat-icon mat-card-avatar class="text-4xl !h-12 !w-12">attach_money</mat-icon>
-          <mat-card-title>Apoie Projetos</mat-card-title>
-        </mat-card-header>
-        <mat-card-content>
-          <p class="text-gray-600">Contribua com campanhas que você acredita</p>
-        </mat-card-content>
-      </mat-card>
+  <mat-card class="hover:shadow-xl transition-shadow">
+    <mat-card-header>
+      <mat-icon mat-card-avatar class="text-4xl !h-12 !w-12">track_changes</mat-icon>
+      <mat-card-title>Crie Campanhas</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <p class="text-gray-600">Lance sua ideia e alcance seus objetivos</p>
+    </mat-card-content>
+  </mat-card>
 
-      <mat-card class="hover:shadow-xl transition-shadow">
-        <mat-card-header>
-          <mat-icon mat-card-avatar class="text-4xl !h-12 !w-12">track_changes</mat-icon>
-          <mat-card-title>Crie Campanhas</mat-card-title>
-        </mat-card-header>
-        <mat-card-content>
-          <p class="text-gray-600">Lance sua ideia e alcance seus objetivos</p>
-        </mat-card-content>
-      </mat-card>
-
-      <mat-card class="hover:shadow-xl transition-shadow">
-        <mat-card-header>
-          <mat-icon mat-card-avatar class="text-4xl !h-12 !w-12">bar_chart</mat-icon>
-          <mat-card-title>Acompanhe</mat-card-title>
-        </mat-card-header>
-        <mat-card-content>
-          <p class="text-gray-600">Monitore o progresso em tempo real</p>
-        </mat-card-content>
-      </mat-card>
-    </div>
-  </main>
+  <mat-card class="hover:shadow-xl transition-shadow">
+    <mat-card-header>
+      <mat-icon mat-card-avatar class="text-4xl !h-12 !w-12">bar_chart</mat-icon>
+      <mat-card-title>Acompanhe</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <p class="text-gray-600">Monitore o progresso em tempo real</p>
+    </mat-card-content>
+  </mat-card>
 </div>
