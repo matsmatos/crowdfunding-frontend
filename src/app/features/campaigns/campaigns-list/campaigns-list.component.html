@@ -14,34 +14,89 @@
   </div>
 </div>
 
-<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-  <mat-card class="hover:shadow-xl transition-shadow">
-    <mat-card-header>
-      <mat-icon mat-card-avatar class="text-4xl !h-12 !w-12">attach_money</mat-icon>
-      <mat-card-title>Apoie Projetos</mat-card-title>
-    </mat-card-header>
-    <mat-card-content>
-      <p class="text-gray-600">Contribua com campanhas que você acredita</p>
-    </mat-card-content>
-  </mat-card>
+@if (error()) {
+  <app-error-message
+    [message]="error()!"
+    [closable]="true"
+    (close)="clearError()"
+    class="mb-6">
+  </app-error-message>
+}
 
-  <mat-card class="hover:shadow-xl transition-shadow">
-    <mat-card-header>
-      <mat-icon mat-card-avatar class="text-4xl !h-12 !w-12">track_changes</mat-icon>
-      <mat-card-title>Crie Campanhas</mat-card-title>
-    </mat-card-header>
-    <mat-card-content>
-      <p class="text-gray-600">Lance sua ideia e alcance seus objetivos</p>
-    </mat-card-content>
-  </mat-card>
+@if (loading()) {
+  <app-loading-spinner message="Carregando campanhas..."></app-loading-spinner>
+} @else if (campaigns().length === 0) {
+  <app-empty-state
+    icon="campaign"
+    title="Nenhuma campanha encontrada"
+    message="Seja o primeiro a criar uma campanha!"
+    [hasAction]="true">
+    <button mat-raised-button color="primary" (click)="createCampaign()">
+      <mat-icon class="mr-2">add</mat-icon>
+      Criar Primeira Campanha
+    </button>
+  </app-empty-state>
+} @else {
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    @for (campaign of campaigns(); track campaign.id) {
+      <mat-card class="!shadow-lg !rounded-2xl hover:!shadow-2xl transition-shadow cursor-pointer" (click)="viewCampaign(campaign.id)">
+        <mat-card-header class="pb-4">
+          <mat-card-title class="!text-xl !font-bold text-gray-900">
+            {{ campaign.title }}
+          </mat-card-title>
+        </mat-card-header>
 
-  <mat-card class="hover:shadow-xl transition-shadow">
-    <mat-card-header>
-      <mat-icon mat-card-avatar class="text-4xl !h-12 !w-12">bar_chart</mat-icon>
-      <mat-card-title>Acompanhe</mat-card-title>
-    </mat-card-header>
-    <mat-card-content>
-      <p class="text-gray-600">Monitore o progresso em tempo real</p>
-    </mat-card-content>
-  </mat-card>
-</div>
+        <mat-card-content class="space-y-4">
+          <p class="text-gray-600 line-clamp-3">
+            {{ campaign.description }}
+          </p>
+
+          <div class="space-y-2">
+            <div class="flex justify-between text-sm text-gray-600">
+              <span>Arrecadado</span>
+              <span class="font-semibold">{{ formatService.formatCurrency(campaign.currentAmount) }}</span>
+            </div>
+
+            <mat-progress-bar
+              mode="determinate"
+              [value]="formatService.calculatePercentage(campaign.currentAmount, campaign.goalAmount)"
+              class="!h-2 !rounded-full">
+            </mat-progress-bar>
+
+            <div class="flex justify-between text-sm">
+              <span class="text-gray-600">Meta: {{ formatService.formatCurrency(campaign.goalAmount) }}</span>
+              <span class="font-semibold text-indigo-600">
+                {{ formatService.formatPercentage(formatService.calculatePercentage(campaign.currentAmount, campaign.goalAmount)) }}
+              </span>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between pt-2 border-t !mb-5">
+            <div class="flex items-center text-gray-600">
+              <mat-icon class="!text-lg !h-5 !w-5 mr-1">schedule</mat-icon>
+              <span class="text-sm">
+                {{ formatService.getDaysRemaining(campaign.deadline) }} dias restantes
+              </span>
+            </div>
+            <div class="flex items-center text-gray-600">
+              <mat-icon class="!text-lg !h-5 !w-5 mr-1">event</mat-icon>
+              <span class="text-sm">{{ formatService.formatDate(campaign.deadline) }}</span>
+            </div>
+          </div>
+        </mat-card-content>
+
+        <mat-card-actions class="!p-4 !pt-0 !mt-10">
+          <button mat-raised-button color="primary" class="w-full" (click)="viewCampaign(campaign.id); $event.stopPropagation()">
+            Ver Detalhes
+          </button>
+        </mat-card-actions>
+      </mat-card>
+    }
+  </div>
+
+  <app-pagination
+    [currentPage]="currentPage()"
+    [totalPages]="totalPages()"
+    (pageChange)="onPageChange($event)">
+  </app-pagination>
+}

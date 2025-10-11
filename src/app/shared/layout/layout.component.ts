@@ -1,8 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterOutlet } from '@angular/router';
-import { MatToolbarModule } from '@angular/material/toolbar';
-import { MatButtonModule } from '@angular/material/button';
+import { Router, RouterLink, RouterOutlet } from '@angular/router';
+import { MaterialModule } from '../material.module';
 import { AuthService } from '../../core/services/auth.service';
 
 @Component({
@@ -11,8 +10,8 @@ import { AuthService } from '../../core/services/auth.service';
   imports: [
     CommonModule,
     RouterOutlet,
-    MatToolbarModule,
-    MatButtonModule
+    RouterLink,
+    MaterialModule
   ],
   templateUrl: './layout.component.html',
   styleUrl: './layout.component.scss'
@@ -20,7 +19,10 @@ import { AuthService } from '../../core/services/auth.service';
 export class LayoutComponent implements OnInit {
   user: any;
 
-  constructor(private authService: AuthService) {}
+  constructor(
+    private authService: AuthService,
+    private router: Router
+  ) {}
 
   ngOnInit(): void {
     this.user = this.authService.currentUser;
@@ -28,5 +30,9 @@ export class LayoutComponent implements OnInit {
 
   logout(): void {
     this.authService.logout();
+  }
+
+  navigateTo(route: string): void {
+    this.router.navigate([route]);
   }
 }

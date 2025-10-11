@@ -1,16 +1,46 @@
-<div class="min-h-screen bg-gray-50">
-  <mat-toolbar class="!bg-gradient-to-r !from-blue-500 !via-indigo-600 !to-purple-700 shadow-lg">
-    <span class="text-xl font-bold text-white">Crowdfunding Platform</span>
-    <span class="flex-1"></span>
-    @if (user()) {
-      <span class="mr-4 text-white">Olá, {{ user()?.name }}</span>
-      <button mat-raised-button (click)="logout()" class="!bg-white !text-indigo-600 !font-semibold">
-        Sair
-      </button>
-    }
-  </mat-toolbar>
+<mat-sidenav-container class="min-h-screen">
+  <mat-sidenav #sidenav mode="over" class="w-64">
+    <div class="p-4 bg-gradient-to-r from-blue-600 to-indigo-600 text-white">
+      <h2 class="text-xl font-bold">Menu</h2>
+      @if (user()) {
+        <p class="text-sm mt-1">{{ user()?.name }}</p>
+      }
+    </div>
 
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-    <router-outlet></router-outlet>
-  </main>
-</div>
+    <mat-nav-list>
+      <a mat-list-item routerLink="/campaigns" (click)="sidenav.close()">
+        <mat-icon matListItemIcon>campaign</mat-icon>
+        <span matListItemTitle>Campanhas</span>
+      </a>
+      <a mat-list-item routerLink="/campaigns/create" (click)="sidenav.close()">
+        <mat-icon matListItemIcon>add_circle</mat-icon>
+        <span matListItemTitle>Criar Campanha</span>
+      </a>
+      <mat-divider></mat-divider>
+      <a mat-list-item (click)="logout(); sidenav.close()">
+        <mat-icon matListItemIcon>logout</mat-icon>
+        <span matListItemTitle>Sair</span>
+      </a>
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <mat-toolbar class="!bg-gradient-to-r !from-blue-500 !via-indigo-600 !to-purple-700 shadow-lg">
+      <button mat-icon-button (click)="sidenav.toggle()">
+        <mat-icon class="text-white">menu</mat-icon>
+      </button>
+      <span class="text-xl font-bold text-white ml-2">Crowdfunding Platform</span>
+      <span class="flex-1"></span>
+      @if (user()) {
+        <span class="mr-4 text-white hidden md:inline">Olá, {{ user()?.name }}</span>
+        <button mat-raised-button (click)="logout()" class="!bg-white !text-indigo-600 !font-semibold hidden md:inline-flex">
+          Sair
+        </button>
+      }
+    </mat-toolbar>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 bg-gray-50 min-h-[calc(100vh-64px)]">
+      <router-outlet></router-outlet>
+    </main>
+  </mat-sidenav-content>
+</mat-sidenav-container>
